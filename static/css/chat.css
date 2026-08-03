@@ -1,0 +1,48 @@
+/* Keep long decrypted payloads inside their conversation bubble. */
+.comment {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.comment p {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.delete-comment {
+  margin-left: auto;
+  border: 0;
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: #fee2e2;
+  color: #b42318;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.delete-comment:disabled { opacity: .6; }
+
+.campaign-restricted {
+  opacity: .52;
+  filter: grayscale(.35);
+  cursor: not-allowed;
+}
+
+.campaign-restricted a {
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.restricted-label {
+  display: inline-block;
+  color: #7c2d12;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .comment.question { margin-left: 0; }
+  .comment.answer { margin-right: 0; }
+}

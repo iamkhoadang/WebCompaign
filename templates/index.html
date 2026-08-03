@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}Tổng quan | Campaign Dashboard{% endblock %}
+{% block content %}
+<section class="heading"><div><p class="eyebrow">TỔNG QUAN</p><h1>Chiến dịch của bạn</h1><p class="muted">Theo dõi hiệu quả và phản hồi mới nhất.</p></div>{% if current_user.role == 'admin' %}<button id="sync-button" class="primary">Đồng bộ chiến dịch mới</button>{% endif %}</section>
+<div id="sync-result" aria-live="polite"></div><section class="cards">{% for campaign in campaigns %}{% include 'components/campaign_card.html' %}{% endfor %}</section>
+{% endblock %}

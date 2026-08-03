@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đăng nhập | Campaign Dashboard</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body class="login-page"><main class="login-card">
+  <div class="login-brand">Campaign Dashboard</div><h1>Đăng nhập hệ thống</h1><p class="muted">Theo dõi chiến dịch của bạn ở một nơi.</p>
+  {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="alert {{ category }}" role="alert">{{ message }}</div>{% endfor %}{% endwith %}
+  <form method="post" novalidate>
+    {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+    <label for="username">Tên đăng nhập</label><input id="username" name="username" autocomplete="username" required autofocus>
+    <label for="password">Mật khẩu</label><div class="password-wrap"><input id="password" type="password" name="password" autocomplete="current-password" required><button type="button" id="toggle-password" aria-label="Hiện mật khẩu">Hiện</button></div>
+    <label class="checkbox"><input type="checkbox" name="remember"> Ghi nhớ đăng nhập</label>
+    <button class="primary" type="submit">Đăng nhập</button>
+  </form>
+</main><script src="{{ url_for('static', filename='js/login.js') }}"></script></body>
+</html>

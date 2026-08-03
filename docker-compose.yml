@@ -1,0 +1,13 @@
+services:
+  campaign-portal:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:?Set FLASK_SECRET_KEY in .env}
+      CTF_PAYLOAD_KEY: ${CTF_PAYLOAD_KEY:?Set CTF_PAYLOAD_KEY in .env}
+      CTF_KEY_JSON_URL: ${CTF_KEY_JSON_URL:?Set CTF_KEY_JSON_URL in .env}
+      FLASK_HOST: 0.0.0.0
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

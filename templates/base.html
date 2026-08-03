@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Campaign Dashboard{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='20260801-1') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css', v='20260801-1') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('index') }}">Campaign Dashboard</a>
+    {% if current_user %}
+    <nav class="user-menu"><span>Xin chào, <strong>{{ current_user.display_name }}</strong></span><span class="role">Vai trò: {{ 'Quản trị viên' if current_user.role == 'admin' else 'Người xem' }}</span><a href="{{ url_for('logout') }}">Đăng xuất</a></nav>
+    {% endif %}
+  </header>
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js', v='20260731-3') }}"></script>
+</body>
+</html>
