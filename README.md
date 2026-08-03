@@ -48,3 +48,7 @@ Không commit file `.env`. Khi triển khai, đặt các cấu hình nhạy cả
 ## Triển khai
 
 SQLite phù hợp cho local/demo. Với hệ thống production nhiều người dùng hoặc nhiều máy chủ, nên dùng database server chuyên dụng, HTTPS và cơ chế quản lý secrets phù hợp.
+
+# URL
+
+aHR0cHM6Ly9zaWxlbnQtc2lnbmFsLm1lZGlhLWxpbmsub25saW5lLw==
